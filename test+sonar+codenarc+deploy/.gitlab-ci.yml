@@ -1,0 +1,87 @@
+image: maven:3.6-jdk-11
+
+before_script:
+  - hostname
+  - whoami
+  - env
+
+variables:
+  MAVEN_CLI_OPTS: "--batch-mode"
+  MAVEN_OPTS: -Dmaven.repo.local=/cache/.m2/repository
+  SONAR_URL: "https://sonar.pricefx.eu"
+
+stages:
+  - test
+  - deploy
+
+test:
+  stage: test
+  only:
+    - develop
+    - qa
+    - master
+    - merge_requests
+    - /^partition\/.*$/
+  script:
+    - mvn clean test -e $MAVEN_CLI_OPTS
+  artifacts:
+    reports:
+      junit:
+        - ./target/surefire-reports/TEST-*.xml
+
+codenarc:
+  image: docker:stable
+  stage: test
+  only:
+    - develop
+    - master
+    - qa
+    - merge_requests
+    - /^partition\/.*$/
+  variables:
+    DOCKER_DRIVER: overlay2
+    SP_VERSION: 0.85.6
+  allow_failure: true
+  services:
+    - docker:stable-dind
+  script:
+    - docker pull codeclimate/codeclimate
+    - docker run --env CODECLIMATE_CODE="$PWD" --volume "$PWD":/code --volume /var/run/docker.sock:/var/run/docker.sock --volume /tmp/cc:/tmp/cc codeclimate/codeclimate analyze -f json > codeclimate.json
+  artifacts:
+    reports:
+      codequality: codeclimate.json
+
+sonarqube:
+  stage: test
+  only:
+    - develop
+    - qa
+    - master
+    - merge_requests
+    - /^partition\/.*$/
+  allow_failure: true
+  script:
+    - mvn sonar:sonar
+      -Dsonar.sources=CalculationLogic
+      -Dsonar.host.url=$SONAR_URL
+      -Dsonar.login=$SONAR_TOKEN
+      -DfailIfNoTests $MAVEN_CLI_OPTS
+      -Dsonar.qualitygate.wait=true
+      -Dsonar.qualitygate.timeout=300
+
+.deploy:
+  stage: deploy
+  when: manual
+  image: cregistry.pricefx.eu/tools/pfxpackage
+  script:
+    #PFX_USER: should be set as masked variable in project's settings on gitlab -> Settings -> CI/CD -> Variable
+    #PFX_PASS: the same applies to PFX_PASS do not ever put it here
+    - pfxpackage -import -timeout 60 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from .
+
+#deploy-qa:
+#  extends: .deploy
+#  only:
+#    - qa
+#  variables:
+#    PARTITION: partition-qa
+#    URL: https://cluster.pricefx.eu
