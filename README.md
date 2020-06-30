@@ -1,11 +1,21 @@
 # CI Templates
 
-To use, add this to the top of your `.gitlab-ci.yml` file:
+To use, add your chosen template to the top of your `.gitlab-ci.yml` file:
+
+Template which runs unit tests, SonarQube analysis and Codenarc issue reporting, and configurable Deployment:
 ```
 include:
   - project: 'logic/build-templates'
     ref: master
     file: '/test+sonar+codenarc+deploy/.gitlab-ci.yml'
+```
+
+Template which runs only unit tests and configurable Deployment:
+```
+include:
+  - project: 'logic/build-templates'
+    ref: master
+    file: '/test+deploy/.gitlab-ci.yml'
 ```
 
 To use partition deployment, add a block like so for each partition you wish to allow deployment for:

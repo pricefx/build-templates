@@ -71,11 +71,3 @@ sonarqube:
     #PFX_USER: should be set as masked variable in project's settings on gitlab -> Settings -> CI/CD -> Variable
     #PFX_PASS: the same applies to PFX_PASS do not ever put it here
     - pfxpackage -import -timeout 60 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from .
-
-#deploy-qa:
-#  extends: .deploy
-#  only:
-#    - qa
-#  variables:
-#    PARTITION: partition-qa
-#    URL: https://cluster.pricefx.eu
