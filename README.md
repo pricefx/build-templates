@@ -10,13 +10,32 @@ include:
 
 To use partition deployment, add a block like so for each partition you wish to allow deployment for:
 ```
-deploy-qa: #name your job appropriately
-  extends: .deploy #do not change
+# Deploy dev branch to dev partition
+deploy-dev:
+  extends: .deploy
   only:
-    - qa #set which git branch is for this partition
+    - dev
   variables:
-    PARTITION: some-qa #set your partition name
-    URL: https://qa.pricefx.eu #set the url of your partition
+    PARTITION: partition-dev
+    URL: https://dev.pricefx.eu
+
+# Deploy qa branch to qa partition
+deploy-qa:
+  extends: .deploy
+  only:
+    - qa
+  variables:
+    PARTITION: partition-qa
+    URL: https://qa.pricefx.eu
+
+# Deploy master branch to prod partition
+deploy-prod:
+  extends: .deploy
+  only:
+    - master
+  variables:
+    PARTITION: partition
+    URL: https://prod.pricefx.eu
 ```
 
 Notes:
