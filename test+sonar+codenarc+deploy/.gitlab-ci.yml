@@ -53,9 +53,6 @@ sonarqube:
   stage: test
   only:
     - dev
-    - qa
-    - master
-    - merge_requests
   allow_failure: true
   script:
     - mvn sonar:sonar
