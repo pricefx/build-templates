@@ -17,11 +17,10 @@ stages:
 test:
   stage: test
   only:
-    - develop
+    - dev
     - qa
     - master
     - merge_requests
-    - /^partition\/.*$/
   script:
     - mvn clean test -e $MAVEN_CLI_OPTS
   artifacts:
@@ -33,11 +32,10 @@ codenarc:
   image: docker:stable
   stage: test
   only:
-    - develop
+    - dev
     - master
     - qa
     - merge_requests
-    - /^partition\/.*$/
   variables:
     DOCKER_DRIVER: overlay2
     SP_VERSION: 0.85.6
@@ -54,11 +52,10 @@ codenarc:
 sonarqube:
   stage: test
   only:
-    - develop
+    - dev
     - qa
     - master
     - merge_requests
-    - /^partition\/.*$/
   allow_failure: true
   script:
     - mvn sonar:sonar
