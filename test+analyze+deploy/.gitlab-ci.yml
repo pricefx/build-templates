@@ -12,6 +12,7 @@ variables:
 
 stages:
   - test
+  - analyze
   - deploy
 
 test:
@@ -28,32 +29,26 @@ test:
       junit:
         - ./target/surefire-reports/TEST-*.xml
 
-codenarc:
-  image: docker:stable
-  stage: test
+pfxnarc:
+  image: cregistry.pricefx.eu/tools/pfxnarc
+  stage: analyze
   only:
-    - dev
-    - master
-    - qa
+    - develop
     - merge_requests
-  variables:
-    DOCKER_DRIVER: overlay2
-    SP_VERSION: 0.85.6
-  allow_failure: true
-  services:
-    - docker:stable-dind
   script:
-    - docker pull codeclimate/codeclimate
-    - docker run --env CODECLIMATE_CODE="$PWD" --volume "$PWD":/code --volume /var/run/docker.sock:/var/run/docker.sock --volume /tmp/cc:/tmp/cc codeclimate/codeclimate analyze -f json > codeclimate.json
+    - pfxnarc -dir .
   artifacts:
+    when: always
     reports:
       codequality: codeclimate.json
+    paths:
+      - ./codeclimate.json
 
 sonarqube:
-  stage: test
+  stage: analyze
+  needs: ["test"]
   only:
-    - dev
-  allow_failure: true
+    - develop
   script:
     - mvn sonar:sonar
       -Dsonar.sources=CalculationLogic
@@ -65,6 +60,7 @@ sonarqube:
 
 .deploy:
   stage: deploy
+  needs: [ "test", "analyze" ]
   when: manual
   image: cregistry.pricefx.eu/tools/pfxpackage
   script:

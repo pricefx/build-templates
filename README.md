@@ -2,12 +2,12 @@
 
 To use, add your chosen template to the top of your `.gitlab-ci.yml` file:
 
-Template which runs unit tests, SonarQube analysis and Codenarc issue reporting, and configurable Deployment:
+Template which runs unit tests, SonarQube analysis and PfxNarc issue reporting, and configurable Deployment:
 ```
 include:
   - project: 'logic/build-templates'
     ref: master
-    file: '/test+sonar+codenarc+deploy/.gitlab-ci.yml'
+    file: '/test+analyze+deploy/.gitlab-ci.yml'
 ```
 
 Template which runs only unit tests and configurable Deployment:
