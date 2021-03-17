@@ -46,7 +46,8 @@ pfxnarc:
 
 sonarqube:
   stage: analyze
-  needs: ["test"]
+  needs:
+      - "test"
   only:
     - develop
   script:
@@ -60,7 +61,10 @@ sonarqube:
 
 .deploy:
   stage: deploy
-  needs: [ "test", "analyze" ]
+  needs: 
+      - "test"
+      - "pfxnarc"
+      - "sonarqube"
   when: manual
   image: cregistry.pricefx.eu/tools/pfxpackage
   script:
