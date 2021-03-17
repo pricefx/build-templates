@@ -19,6 +19,7 @@ test:
   stage: test
   only:
     - dev
+    - develop
     - qa
     - master
     - merge_requests
@@ -33,6 +34,7 @@ pfxnarc:
   image: cregistry.pricefx.eu/tools/pfxnarc
   stage: analyze
   only:
+    - dev
     - develop
     - merge_requests
   script:
@@ -49,6 +51,7 @@ sonarqube:
   needs:
       - "test"
   only:
+    - dev
     - develop
   script:
     - mvn sonar:sonar
