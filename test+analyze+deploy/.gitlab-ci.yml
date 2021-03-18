@@ -65,9 +65,7 @@ sonarqube:
 .deploy:
   stage: deploy
   needs: 
-      - "test"
-      - "pfxprobe"
-      - "sonarqube"
+      - test
   when: manual
   image: cregistry.pricefx.eu/tools/pfxpackage
   script:
