@@ -23,6 +23,7 @@ To use partition deployment, add a block like so for each partition you wish to 
 # Deploy dev branch to dev partition
 deploy-dev:
   extends: .deploy
+  when: manual
   only:
     - dev
   variables:
@@ -32,6 +33,7 @@ deploy-dev:
 # Deploy qa branch to qa partition
 deploy-qa:
   extends: .deploy
+  when: manual
   only:
     - qa
   variables:
@@ -41,6 +43,7 @@ deploy-qa:
 # Deploy master branch to prod partition
 deploy-prod:
   extends: .deploy
+  when: manual
   only:
     - master
   variables:
