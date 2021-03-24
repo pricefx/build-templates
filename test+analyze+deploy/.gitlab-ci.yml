@@ -53,6 +53,7 @@ sonarqube:
   only:
     - dev
     - develop
+  allow_failure: true
   script:
     - mvn sonar:sonar
       -Dsonar.sources=CalculationLogic
