@@ -48,8 +48,6 @@ pfxprobe:
 
 sonarqube:
   stage: analyze
-  needs:
-      - "test"
   only:
     - dev
     - develop
@@ -65,8 +63,6 @@ sonarqube:
 
 .deploy:
   stage: deploy
-  needs: 
-      - test
   when: manual
   image: cregistry.pricefx.eu/tools/pfxpackage
   script:
