@@ -31,6 +31,11 @@ Notes:
 1. You **must** configure **PFX_USER** and **PFX_PASS** as [ CI variables in the repository settings](https://docs.gitlab.com/ee/ci/variables/#add-a-cicd-variable-to-a-project)
     - They must be set to the credentials of a user account which has admin privileges in each of the partitions where you want to enable deployment.
     - You may need to contact a Gitlab admin if you don't have priviliges to add CI vars to your repo. Seek help on the **Gitlab** channel on MS Teams
+1. If you want to change the deployment behaviour, you can use:
+    - `when: always`: automatically triggers the deployment when the git branch is updated
+      - Peferred for QA/PROD, where merge to branch should always trigger a deployment
+    - `when: manual`: creates the job, but needs to be manually triggered in gitlab in order to run
+      - Preferred for DEV, where you don't normally want to deploy to partition, but can have the manual option there if you need it
 
 
 
@@ -57,7 +62,7 @@ deploy-dev:
 # Deploy qa branch to qa partition
 deploy-qa:
   extends: .deploy
-  when: manual
+  when: always
   only:
     - qa
   variables:
@@ -67,7 +72,7 @@ deploy-qa:
 # Deploy master branch to prod partition
 deploy-prod:
   extends: .deploy
-  when: manual
+  when: always
   only:
     - master
   variables:
