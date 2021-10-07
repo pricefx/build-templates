@@ -11,13 +11,6 @@ include:
 ```
 
 To use partition deployment, add a block like so for each partition you wish to allow deployment for:
-Notes:
-1. You should set the name of the job to correspond to your partition, eg. `deploy-qa` or `deploy-prod`
-1. You **must** set the PARTITION and URL variables for your environment
-1. You **must** set which branch to use for the source under `only` section 
-1. You **must** configure **PFX_USER** and **PFX_PASS** as [ CI variables in the repository settings](https://docs.gitlab.com/ee/ci/variables/#add-a-cicd-variable-to-a-project)
-    - They must be set to the credentials of a user account which has admin privileges in each of the partitions where you want to enable deployment.
-    - You may need to contact a Gitlab admin if you don't have priviliges to add CI vars to your repo. Seek help on the **Gitlab** channel on MS Teams
 
 ```
 # Deploy dev branch to dev partition
@@ -30,6 +23,18 @@ deploy-dev:
     PARTITION: partition-dev
     URL: https://dev.pricefx.eu
 ```
+
+Notes:
+1. You should set the name of the job to correspond to your partition, eg. `deploy-qa` or `deploy-prod`
+1. You **must** set the PARTITION and URL variables for your environment
+1. You **must** set which branch to use for the source under `only` section 
+1. You **must** configure **PFX_USER** and **PFX_PASS** as [ CI variables in the repository settings](https://docs.gitlab.com/ee/ci/variables/#add-a-cicd-variable-to-a-project)
+    - They must be set to the credentials of a user account which has admin privileges in each of the partitions where you want to enable deployment.
+    - You may need to contact a Gitlab admin if you don't have priviliges to add CI vars to your repo. Seek help on the **Gitlab** channel on MS Teams
+
+
+
+
 
 A typical CI file with unit test + analyze + deployment stages (for 3 partitions) would look like so:
 
