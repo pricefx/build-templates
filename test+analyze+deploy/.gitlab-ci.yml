@@ -31,7 +31,7 @@ test:
         - ./target/surefire-reports/TEST-*.xml
 
 pfxprobe:
-  image: cregistry.pricefx.eu/tools/pfxprobe
+  image: pricefx/pfxpackage
   stage: analyze
   only:
     - dev
@@ -64,7 +64,7 @@ sonarqube:
 .deploy:
   stage: deploy
   when: manual
-  image: cregistry.pricefx.eu/tools/pfxpackage
+  image: pricefx/pfxpackage
   script:
     #PFX_USER: should be set as masked variable in project's settings on gitlab -> Settings -> CI/CD -> Variable
     #PFX_PASS: the same applies to PFX_PASS do not ever put it here
@@ -73,7 +73,7 @@ sonarqube:
 .deploy-modules:
   stage: deploy
   when: manual
-  image: cregistry.pricefx.eu/tools/pfxpackage
+  image: pricefx/pfxpackage
   script:
     #MODULES_DIR: should point to a folder that contains many deployable pricefx configuration folders
     #PFX_USER: should be set as masked variable in project's settings on gitlab -> Settings -> CI/CD -> Variable
