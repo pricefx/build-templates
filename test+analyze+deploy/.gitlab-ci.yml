@@ -31,7 +31,7 @@ test:
         - ./target/surefire-reports/TEST-*.xml
 
 pfxprobe:
-  image: pricefx/pfxpackage
+  image: cregistry.pricefx.eu/tools/pfxprobe
   stage: analyze
   only:
     - dev
