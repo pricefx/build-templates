@@ -30,21 +30,21 @@ test:
       junit:
         - ./target/surefire-reports/TEST-*.xml
 
-#pfxprobe:
-#  image: cregistry.pricefx.eu/tools/pfxprobe
-#  stage: analyze
-#  only:
-#    - dev
-#    - develop
-#    - merge_requests
-#  script:
-#    - pfxprobe -dir .
-#  artifacts:
-#    when: always
-#    reports:
-#      codequality: codeclimate.json
-#    paths:
-#      - ./codeclimate.json
+pfxprobe:
+  image: pricefx/pfxprobe
+  stage: analyze
+  only:
+    - dev
+    - develop
+    - merge_requests
+  script:
+    - pfxprobe -dir .
+  artifacts:
+    when: always
+    reports:
+      codequality: codeclimate.json
+    paths:
+      - ./codeclimate.json
 
 sonarqube:
   stage: analyze
