@@ -1,16 +1,25 @@
 # CI Templates
 
+The copy of this guide is also published in: [GitLab+Pipelines+for+Customer+Projects](https://pricefx.atlassian.net/wiki/display/LEARN/GitLab+Pipelines+for+Customer+Projects)
+
 First, ensure that you have a `.gitlab-ci.yml` file in the root directory of your project.
 
-Add a reference to the template to the top of your `.gitlab-ci.yml` file, the first lines in your CI file should look like so:
+Generate the file from Studio by right clicking on the root folder > Pricefx > Create ‘.gitlab-ci.yml’.
+This will generate a file that refer to the common template .gitlab-ci.yml from this repo which contains the common definition of the stages.
 ```
 include:
-  - project: 'logic/build-templates'
+  - project: 'public-tools/build-templates'
     ref: master
     file: '/test+analyze+deploy/.gitlab-ci.yml'
 ```
 
-To use partition deployment, add a block like so for each partition you wish to allow deployment for:
+This template 'test+analyze+deploy' says it will run:
+
+ - test = automatic unit testing
+ - analyze = SonarQube analysis
+ - deploy = automatic deployment using the pfxpackage tool
+
+For each partition you want to use the automatic deployment for, there will be a block like:
 
 ```
 # Deploy dev branch to dev partition
@@ -28,7 +37,7 @@ Notes:
 1. You should set the name of the job to correspond to your partition, eg. `deploy-qa` or `deploy-prod`
 1. You **must** set the PARTITION and URL variables for your environment
 1. You **must** set which branch to use for the source under `only` section 
-1. **PFX_USER** and **PFX_PASS** CI variables must be set up by Gitlab admin as [ CI variables in the repository settings](https://docs.gitlab.com/ee/ci/variables/#add-a-cicd-variable-to-a-project)
+1. **PFX_USER** and **PFX_PASS** CI variables must be set up by Gitlab admin as [ CI variables in the repository settings](https://docs.gitlab.com/ee/ci/variables/#add-a-cicd-variable-to-a-project). If you are the admin of the repo, you can do this fully on you own.
     - Contact a Gitlab admin to add these CI variables to your repo by either via Gitlab channel on MS Teams or by logging a support ticket under Access Management category.
     - Ask to set **PFX_USER** to 'pfx.deploy' and **PFX_PASS** to a strong password (at least 12 characters, at least 1 digit, at least 1 capital letter).
     - Create a user account 'pfx.deploy' which has admin privileges in each of the partitions where you want to enable deployment and set the password provided by Gitlab admin.
@@ -46,7 +55,7 @@ A typical CI file with unit test + analyze + deployment stages (for 3 partitions
 
 ```
 include:
-  - project: 'logic/build-templates'
+  - project: 'public-tools/build-templates'
     ref: master
     file: '/test+analyze+deploy/.gitlab-ci.yml'
 
