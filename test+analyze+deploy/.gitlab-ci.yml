@@ -20,6 +20,7 @@ test:
   only:
     - dev
     - develop
+    - DEV
     - qa
     - master
     - merge_requests
@@ -36,6 +37,7 @@ pfxprobe:
   only:
     - dev
     - develop
+    - DEV
     - merge_requests
   script:
     - pfxprobe -dir .
@@ -51,6 +53,7 @@ sonarqube:
   only:
     - dev
     - develop
+    - DEV
   allow_failure: true
   script:
     - mvn sonar:sonar
