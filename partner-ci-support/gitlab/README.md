@@ -1,8 +1,10 @@
 # CI Templates
 
+This CI template and instructions are for use in Pricefx partner projects where the partner has set up and is using their own Gitlab implementation outside of the Pricefx Gitlab instance.
+
 The copy of this guide is also published in: [GitLab+Pipelines+for+Customer+Projects](https://pricefx.atlassian.net/wiki/display/LEARN/GitLab+Pipelines+for+Customer+Projects)
 
-First, ensure that you have a `.gitlab-ci.yml` file in the root directory of your project.
+First, ensure that you have a `.gitlab-ci.yml` file in the root directory of your partner project.
 
 Generate the file from Studio by right clicking on the root folder > Pricefx > Create ‘.gitlab-ci.yml’.
 This will generate a file that refer to the common template .gitlab-ci.yml from this repo which contains the common definition of the stages.
@@ -12,6 +14,13 @@ include:
     ref: master
     file: '/partner-ci-support/gitlab/.gitlab-ci.yml'
 ```
+
+For your .gitlab-ci.yml file for the partner project, change the above 'include:' section to be:
+
+include:
+  - remote: 'https://gitlab.pricefx.eu/public-tools/build-templates/raw/master/partner-ci-support/gitlab/.gitlab-ci.yml'
+
+This will allow your .gitlab-ci.yml file to reference back to the Pricefx partner master configuration.
 
 This template 'test+analyze+deploy' says it will run:
 
@@ -47,17 +56,11 @@ Notes:
     - `when: manual`: creates the job, but needs to be manually triggered in gitlab in order to run
       - Preferred for DEV, where you don't normally want to deploy to partition, but can have the manual option there if you need it
 
-
-
-
-
-A typical CI file with unit test + analyze + deployment stages (for 3 partitions) would look like so:
+A typical partner project CI file with unit test + analyze + deployment stages (for 3 partitions) would look like so:
 
 ```
 include:
-  - project: 'https://gitlab.pricefx.eu/public-tools/build-templates'
-    ref: master
-    file: '/partner-ci-support/gitlab/.gitlab-ci.yml'
+  - remote: 'https://gitlab.pricefx.eu/public-tools/build-templates/raw/master/partner-ci-support/gitlab/.gitlab-ci.yml'
 
 # Deploy dev branch to dev partition
 deploy-dev:
