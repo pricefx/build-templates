@@ -55,9 +55,9 @@ A typical CI file with unit test + analyze + deployment stages (for 3 partitions
 
 ```
 include:
-  - project: 'public-tools/build-templates'
+  - project: 'https://gitlab.pricefx.eu/public-tools/build-templates'
     ref: master
-    file: '/test+analyze+deploy/.gitlab-ci.yml'
+    file: '/partner-ci-support/gitlab/.gitlab-ci.yml'
 
 # Deploy dev branch to dev partition
 deploy-dev:
