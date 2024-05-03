@@ -69,7 +69,7 @@ sonarqube:
   when: manual
   image: pricefx/pfxpackage
   variables:
-    COMPONENTS_DIR: ".PfxComponents"
+    COMPONENT_FOLDER: ".PfxComponents"
   script:
     #PFX_USER: should be set as masked variable in project's settings on gitlab -> Settings -> CI/CD -> Variable
     #PFX_PASS: the same applies to PFX_PASS do not ever put it here\
