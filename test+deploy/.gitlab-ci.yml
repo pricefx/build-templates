@@ -34,7 +34,46 @@ test:
   stage: deploy
   when: manual
   image: pricefx/pfxpackage
+  variables:
+    COMPONENTS_DIR: ".PfxComponents"
   script:
     #PFX_USER: should be set as masked variable in project's settings on gitlab -> Settings -> CI/CD -> Variable
+    #PFX_PASS: the same applies to PFX_PASS do not ever put it here\
+    - |
+      #!/bin/bash
+
+      # deploy anything in project root directory
+      pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from . ${OPTIONS}
+
+      # deploy anything in PfxComponents  directory
+
+      # Check if COMPONENT_FOLDER is defined and the folder exists
+      if [ -z "COMPONENTS_DIR" ] || [ ! -d "./COMPONENTS_DIR" ]; then
+        echo "COMPONENT_FOLDER is not defined or does not exist. Skipping directory loop."
+      else
+        # Loop through the contents of COMPONENT_FOLDER if it exists
+        for dir in ./COMPONENTS_DIR/*/
+        do
+          dir=${dir%*/}      # remove the trailing "/"
+          pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from $dir ${OPTIONS}
+        done
+      fi
+
+
+.deploy-modules:
+  stage: deploy
+  when: manual
+  image: pricefx/pfxpackage
+  script:
+    # For CUSTOM modules directory deployment (before/excluding use of new .PfxComponents feature)
+    #MODULES_DIR: should point to a folder that contains many deployable pricefx configuration folders
+    #PFX_USER: should be set as masked variable in project's settings on gitlab -> Settings -> CI/CD -> Variable
     #PFX_PASS: the same applies to PFX_PASS do not ever put it here
-    - pfxpackage -import -timeout 60 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from . ${OPTIONS}
+    - |
+      #!/bin/bash
+
+      for dir in ./$MODULES_DIR/*/
+      do
+        dir=${dir%*/}      # remove the trailing "/"
+        pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from $dir ${OPTIONS}
+      done

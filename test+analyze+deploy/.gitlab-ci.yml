@@ -82,11 +82,11 @@ sonarqube:
       # deploy anything in PfxComponents  directory
 
       # Check if COMPONENT_FOLDER is defined and the folder exists
-      if [ -z "$COMPONENT_FOLDER" ] || [ ! -d "./$COMPONENT_FOLDER" ]; then
+      if [ -z "COMPONENTS_DIR" ] || [ ! -d "./COMPONENTS_DIR" ]; then
         echo "COMPONENT_FOLDER is not defined or does not exist. Skipping directory loop."
       else
         # Loop through the contents of COMPONENT_FOLDER if it exists
-        for dir in ./$COMPONENT_FOLDER/*/
+        for dir in ./COMPONENTS_DIR/*/
         do
           dir=${dir%*/}      # remove the trailing "/"
           pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from $dir ${OPTIONS}
