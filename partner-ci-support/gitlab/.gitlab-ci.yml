@@ -65,11 +65,11 @@ pfxprobe:
       # deploy anything in PfxComponents  directory
 
       # Check if COMPONENT_FOLDER is defined and the folder exists
-      if [ -z "COMPONENTS_DIR" ] || [ ! -d "./COMPONENTS_DIR" ]; then
-        echo "COMPONENTS_DIR is not defined or does not exist. Skipping directory loop."
+      if [ -z "$COMPONENT_FOLDER" ] || [ ! -d "./$COMPONENT_FOLDER" ]; then
+        echo "COMPONENT_FOLDER is not defined or does not exist. Skipping directory loop."
       else
         # Loop through the contents of COMPONENT_FOLDER if it exists
-        for dir in ./COMPONENTS_DIR/*/
+        for dir in ./$COMPONENT_FOLDER/*/
         do
           dir=${dir%*/}      # remove the trailing "/"
           pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from $dir ${OPTIONS}
