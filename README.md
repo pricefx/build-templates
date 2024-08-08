@@ -1,6 +1,6 @@
 # CI Templates
 
-The copy of this guide is also published in: [GitLab+Pipelines+for+Customer+Projects](https://pricefx.atlassian.net/wiki/display/LEARN/GitLab+Pipelines+for+Customer+Projects)
+The copy of this guide is also published in: [GitLab+Pipelines+for+Customer+Projects](https://pricefx.atlassian.net/wiki/spaces/KB/pages/2307162572/GitLab+Pipelines+for+Customer+Projects)
 
 First, ensure that you have a `.gitlab-ci.yml` file in the root directory of your project.
 
