@@ -21,6 +21,8 @@ stages:
 
 test:
   stage: test
+  tags:
+    - gcp-5-1
   only:
     - dev
     - develop
@@ -29,6 +31,7 @@ test:
     - master
     - merge_requests
   script:
+    - export MAVEN_OPTS="$MAVEN_OPTS -Xmx4096m"
     - mvn clean test -e $MAVEN_CLI_OPTS
   artifacts:
     reports:
@@ -38,13 +41,15 @@ test:
 pfxprobe:
   image: pricefx/pfxprobe
   stage: analyze
+  tags:
+    - gcp-1-1
   only:
     - dev
     - develop
     - DEV
     - merge_requests
   script:
-    - export JAVA_OPTS="-Xmx256m"
+    - export JAVA_OPTS="-Xmx768m"
     - pfxprobe -dir .
   artifacts:
     when: always
@@ -55,12 +60,15 @@ pfxprobe:
 
 sonarqube:
   stage: analyze
+  tags:
+    - gcp-5-1
   only:
     - dev
     - develop
     - DEV
   allow_failure: true
   script:
+    - export MAVEN_OPTS="$MAVEN_OPTS -Xmx4096m"
     - mvn sonar:sonar
       -Dsonar.sources=CalculationLogic
       -Dsonar.host.url=$SONAR_URL
