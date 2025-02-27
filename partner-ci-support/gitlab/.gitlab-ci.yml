@@ -16,8 +16,6 @@ stages:
 
 test:
   stage: test
-  tags:
-    - gcp-5-1
   only:
     - dev
     - develop
@@ -36,8 +34,6 @@ test:
 pfxprobe:
   image: pricefx/pfxprobe
   stage: analyze
-  tags:
-    - gcp-1-1
   only:
     - dev
     - develop
@@ -81,7 +77,6 @@ pfxprobe:
           pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from $dir ${OPTIONS}
         done
       fi
-
 
 .deploy-modules:
   stage: deploy
