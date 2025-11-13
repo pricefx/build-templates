@@ -39,7 +39,7 @@ test:
         - ./target/surefire-reports/TEST-*.xml
 
 pfxprobe:
-  image: pricefx/pfxprobe
+  image: pricefx/pfxprobe:latest
   stage: analyze
   tags:
     - gcp-1-1
