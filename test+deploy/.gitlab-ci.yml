@@ -40,4 +40,11 @@ test:
   script:
     #PFX_USER: should be set as masked variable in project's settings on gitlab -> Settings -> CI/CD -> Variable
     #PFX_PASS: the same applies to PFX_PASS do not ever put it here
-    - pfxpackage -import -timeout 60 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from . ${OPTIONS}
+    - |
+      #!/bin/bash
+      
+      # prints out tool version to the logs, necessary for troubleshooting purposes
+      pfxpackage -version
+
+      # deploy anything in project root directory
+      pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from . ${OPTIONS}

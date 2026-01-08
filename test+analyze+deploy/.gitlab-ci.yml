@@ -88,6 +88,9 @@ sonarqube:
     #PFX_PASS: the same applies to PFX_PASS do not ever put it here\
     - |
       #!/bin/bash
+      
+      # prints out tool version to the logs, necessary for troubleshooting purposes
+      pfxpackage -version
 
       # deploy anything in project root directory
       pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from . ${OPTIONS}
