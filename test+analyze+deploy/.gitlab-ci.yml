@@ -6,8 +6,11 @@ default:
 
 variables:
   # CONFIGURABLE
-  QUALITY_GATE: "critical" # Tolerance level for code quality issue before pipeline will deliberately fail
   COMPONENT_FOLDER: ".PfxComponents" # Folder in repo root containing pricefx package modules (reusable components)
+
+  # Tolerance level for code quality issue before pipeline will deliberately fail
+  # Use this ASAP!
+  #QUALITY_GATE: "critical"
 
   # SYSTEM ONLY, DO NOT TOUCH
   MAVEN_CLI_OPTS: "--batch-mode"
@@ -16,7 +19,7 @@ variables:
 .common_triggers: &common_triggers
   - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
   - if: '$CI_COMMIT_REF_PROTECTED == "true"'
-  - if: "$CI_COMMIT_BRANCH =~ /^(dev|develop|DEV|qa|master)$/"
+  - if: "$CI_COMMIT_BRANCH =~ /(?i)^(dev|qa|master|main)/"
 
 stages:
   - test

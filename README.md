@@ -27,7 +27,7 @@ The template supports these configuration variables:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `QUALITY_GATE` | `"critical"` | Severity threshold for code quality failures. Options: `info`, `minor`, `major`, `critical` |
-| `COMPONENT_FOLDER` | `".PfxComponents"` | Folder containing reusable Pricefx package modules |
+| `COMPONENT_FOLDER` | `".PfxComponents"` | Folder containing reusable Pricefx packages |
 
 ## Deployment Jobs
 
@@ -52,7 +52,7 @@ deploy-dev:
 1. Set **PFX_USER** and **PFX_PASS** as masked CI variables in GitLab project settings:
     - Navigate to Settings → CI/CD → Variables
     - Set `PFX_USER` to 'pfx.deploy'
-    - Set `PFX_PASS` to a strong password (12+ chars, 1 digit, 1 capital)
+    - Set `PFX_PASS` to a strong password (16+ chars, 1 digit, 1 capital)
     - Create 'pfx.deploy' user with admin privileges in target partitions
 
 **Deployment Triggers:**
