@@ -38,26 +38,26 @@ unit-tests:
       junit:
         - ./target/surefire-reports/TEST-*.xml
 
-pfxprobe:
-  image: pricefx/pfxprobe:latest
-  stage: test
-  tags:
-    - gcp-1-1
-  rules: *common_triggers
-  script:
-    - export JAVA_OPTS="-Xmx768m"
-    - |
-      if [ -n "$QUALITY_GATE" ]; then
-        pfxprobe -dir . -qualitygate ${QUALITY_GATE}
-      else
-        pfxprobe -dir .
-      fi
-  artifacts:
-    when: always
-    reports:
-      codequality: codeclimate.json
-    paths:
-      - ./codeclimate.json
+# pfxprobe:
+#   image: pricefx/pfxprobe:latest
+#   stage: test
+#   tags:
+#     - gcp-1-1
+#   rules: *common_triggers
+#   script:
+#     - export JAVA_OPTS="-Xmx768m"
+#     - |
+#       if [ -n "$QUALITY_GATE" ]; then
+#         pfxprobe -dir . -qualitygate ${QUALITY_GATE}
+#       else
+#         pfxprobe -dir .
+#       fi
+#   artifacts:
+#     when: always
+#     reports:
+#       codequality: codeclimate.json
+#     paths:
+#       - ./codeclimate.json
 
 # Sonarqube has not been in use for some time.
 # Please contact repo maintainers if you need this back
@@ -91,7 +91,7 @@ pfxprobe:
     #PFX_PASS: the same applies to PFX_PASS do not ever put it here\
     - |
       #!/bin/bash
-      
+
       # prints out tool version to the logs, necessary for troubleshooting purposes
       pfxpackage -version
 

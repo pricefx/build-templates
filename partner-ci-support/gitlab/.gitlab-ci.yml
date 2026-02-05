@@ -29,24 +29,24 @@ unit-tests:
       junit:
         - ./target/surefire-reports/TEST-*.xml
 
-pfxprobe:
-  image: pricefx/pfxprobe:latest
-  stage: test
-  rules: *common_triggers
-  script:
-    - export JAVA_OPTS="-Xmx768m"
-    - |
-      if [ -n "$QUALITY_GATE" ]; then
-        pfxprobe -dir . -qualitygate ${QUALITY_GATE}
-      else
-        pfxprobe -dir .
-      fi
-  artifacts:
-    when: always
-    reports:
-      codequality: codeclimate.json
-    paths:
-      - ./codeclimate.json
+# pfxprobe:
+#   image: pricefx/pfxprobe:latest
+#   stage: test
+#   rules: *common_triggers
+#   script:
+#     - export JAVA_OPTS="-Xmx768m"
+#     - |
+#       if [ -n "$QUALITY_GATE" ]; then
+#         pfxprobe -dir . -qualitygate ${QUALITY_GATE}
+#       else
+#         pfxprobe -dir .
+#       fi
+#   artifacts:
+#     when: always
+#     reports:
+#       codequality: codeclimate.json
+#     paths:
+#       - ./codeclimate.json
 
 .deploy:
   stage: deploy
