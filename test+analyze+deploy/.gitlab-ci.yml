@@ -1,4 +1,4 @@
-image: maven:3.9.6-eclipse-temurin-17
+image: maven:3.9.6-eclipse-temurin-21
 
 default:
   tags:
@@ -39,7 +39,7 @@ unit-tests:
         - ./target/surefire-reports/TEST-*.xml
 
 pfxprobe:
-  image: pricefx/pfxprobe:latest
+  image: pricefx/pfxprobe:1.2.1
   stage: test
   tags:
     - gcp-1-1
@@ -91,7 +91,7 @@ pfxprobe:
     #PFX_PASS: the same applies to PFX_PASS do not ever put it here\
     - |
       #!/bin/bash
-      
+
       # prints out tool version to the logs, necessary for troubleshooting purposes
       pfxpackage -version
 

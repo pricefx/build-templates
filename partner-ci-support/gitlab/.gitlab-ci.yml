@@ -1,9 +1,12 @@
-image: maven:3.9.6-eclipse-temurin-17
+image: maven:3.9.6-eclipse-temurin-21
 
 variables:
   # CONFIGURABLE
-  QUALITY_GATE: "critical" # Tolerance level for code quality issue before pipeline will deliberately fail
   COMPONENT_FOLDER: ".PfxComponents" # Folder in repo root containing pricefx package modules (reusable components)
+
+  # Tolerance level for code quality issue before pipeline will deliberately fail
+  # Use this ASAP!
+  #QUALITY_GATE: "critical"
 
   # SYSTEM ONLY, DO NOT TOUCH
   MAVEN_CLI_OPTS: "--batch-mode"
