@@ -116,3 +116,4 @@ deploy-prod:
 - Runs on merge requests, protected branches, or branches matching `dev|develop|qa|master`
 - Deploys project root contents plus all subdirectories in `COMPONENT_FOLDER`
 - Quality gate failures block pipeline when threshold is exceeded
+- Uploads the full `.pfxprobe/` artifact directory (`codeclimate.json`, SARIF, quality markdown)

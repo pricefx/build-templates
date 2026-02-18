@@ -1,0 +1,53 @@
+name: Pricefx Configuration CI/CD Pipeline
+
+on:
+  pull_request:
+  push:
+    branches:
+      - dev
+      - qa
+      - master
+      - main
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+  security-events: write
+
+jobs:
+  test:
+    uses: ./.github/workflows/template.yml
+    with:
+      job_type: test
+      quality_gate: critical
+
+  deploy-dev:
+    uses: ./.github/workflows/template.yml
+    needs: test
+    if: github.ref == 'refs/heads/dev'
+    with:
+      job_type: deploy
+      url: https://dev.pricefx.eu
+      partition: partition-dev
+    secrets: inherit
+
+  deploy-qa:
+    uses: ./.github/workflows/template.yml
+    needs: test
+    if: github.ref == 'refs/heads/qa'
+    with:
+      job_type: deploy
+      url: https://qa.pricefx.eu
+      partition: partition-qa
+    secrets: inherit
+
+  deploy-prod:
+    uses: ./.github/workflows/template.yml
+    needs: test
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    with:
+      job_type: deploy
+      url: https://prod.pricefx.eu
+      partition: partition
+    secrets: inherit

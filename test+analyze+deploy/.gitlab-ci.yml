@@ -39,7 +39,7 @@ unit-tests:
         - ./target/surefire-reports/TEST-*.xml
 
 pfxprobe:
-  image: pricefx/pfxprobe:1.2.1
+  image: pricefx/pfxprobe:develop
   stage: test
   tags:
     - gcp-1-1
@@ -55,9 +55,9 @@ pfxprobe:
   artifacts:
     when: always
     reports:
-      codequality: codeclimate.json
+      codequality: .pfxprobe/codeclimate.json
     paths:
-      - ./codeclimate.json
+      - ./.pfxprobe/
 
 # Sonarqube has not been in use for some time.
 # Please contact repo maintainers if you need this back

@@ -1,0 +1,137 @@
+name: Reusable Pricefx Config CI Template
+
+on:
+  workflow_call:
+    inputs:
+      job_type:
+        description: "Type of job: 'test' or 'deploy'"
+        required: true
+        type: string
+      quality_gate:
+        description: "Quality gate level for pfxprobe"
+        required: false
+        type: string
+        default: ""
+      url:
+        description: "Pricefx URL for deploy jobs"
+        required: false
+        type: string
+        default: ""
+      partition:
+        description: "Pricefx partition for deploy jobs"
+        required: false
+        type: string
+        default: ""
+      component_folder:
+        description: "Custom location for components folder"
+        required: false
+        type: string
+        default: ".PfxComponents"
+      pfxpackage_options:
+        description: "Additional cli args for pfxpackage"
+        required: false
+        type: string
+        default: ""
+
+env:
+  MAVEN_CLI_OPTS: "--batch-mode"
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository -Xmx2048m"
+  JAVA_OPTS: "-Xmx2048m"
+
+jobs:
+  test-unit:
+    if: inputs.job_type == 'test'
+    runs-on: ubuntu-latest
+    container: maven:3.9.6-eclipse-temurin-21
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Maven packages
+        uses: actions/cache@v4
+        with:
+          path: .m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-maven-
+
+      - name: Run unit tests
+        run: |
+          export MAVEN_OPTS="$MAVEN_OPTS -Xmx4096m"
+          mvn clean test -e $MAVEN_CLI_OPTS
+
+      - name: Publish test results
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        if: always() && hashFiles('target/surefire-reports/TEST-*.xml') != ''
+        with:
+          files: ./target/surefire-reports/TEST-*.xml
+
+  test-quality:
+    if: inputs.job_type == 'test'
+    runs-on: ubuntu-latest
+    container: pricefx/pfxprobe:develop
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run pfxprobe
+        run: |
+          if [ -n "$QUALITY_GATE" ]; then
+            pfxprobe -dir . -qualitygate ${QUALITY_GATE}
+          else
+            pfxprobe -dir .
+          fi
+        env:
+          QUALITY_GATE: ${{ inputs.quality_gate || vars.QUALITY_GATE }}
+
+      - name: Check outputs
+        run: ls -al .
+
+      - name: Upload pfxprobe reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pfxprobe-reports
+          path: .pfxprobe/
+          retention-days: 30
+
+      - name: Upload pfxprobe SARIF to code scanning
+        uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        continue-on-error: true
+        with:
+          sarif_file: .pfxprobe/codeclimate.sarif.json
+
+  deploy:
+    if: inputs.job_type == 'deploy'
+    runs-on: ubuntu-latest
+    container: pricefx/pfxpackage
+    env:
+      COMPONENT_FOLDER: ${{ inputs.component_folder }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Pricefx
+        run: |
+          #!/bin/bash
+          pfxpackage -version
+
+          pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from . ${PFXPACKAGE_OPTIONS}
+
+          if [ -z "$COMPONENT_FOLDER" ] || [ ! -d "./$COMPONENT_FOLDER" ]; then
+            echo "COMPONENT_FOLDER is not defined or does not exist. Skipping directory loop."
+          else
+            for dir in ./$COMPONENT_FOLDER/*/
+            do
+              dir=${dir%*/}
+              pfxpackage -import -timeout 120 -url ${URL} -user ${PFX_USER} -password ${PFX_PASS} -partition ${PARTITION} -from $dir ${PFXPACKAGE_OPTIONS}
+            done
+          fi
+        env:
+          URL: ${{ inputs.url }}
+          PARTITION: ${{ inputs.parititon }}
+          PFX_USER: ${{ secrets.PFX_USER }}
+          PFX_PASS: ${{ secrets.PFX_PASS }}
+          PFXPACKAGE_OPTIONS: ${{ inputs.pfxpackage_options }}
+          COMPONENT_FOLDER: ${{ inputs.component_folder }}

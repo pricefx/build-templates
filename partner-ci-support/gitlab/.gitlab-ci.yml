@@ -47,9 +47,9 @@ pfxprobe:
   artifacts:
     when: always
     reports:
-      codequality: codeclimate.json
+      codequality: .pfxprobe/codeclimate.json
     paths:
-      - ./codeclimate.json
+      - ./.pfxprobe/
 
 .deploy:
   stage: deploy

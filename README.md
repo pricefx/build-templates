@@ -20,6 +20,24 @@ This template 'test+analyze+deploy' provides:
  - **pfxprobe** = Code quality analysis with configurable quality gate
  - **deploy** = Automatic deployment using pfxpackage tool
 
+## GitHub Actions (via mirror)
+
+GitHub Actions reusable workflows must be referenced from GitHub.
+
+Mirror this repository to GitHub, then consume the reusable workflow from:
+
+`/.github/workflows/template.yml`
+
+For deploy calls, pass environment-specific `url` and `partition` inputs.
+
+Set workflow permissions to include `checks: write` and `security-events: write` for test results and SARIF upload.
+
+For manual deploy parity with GitLab `when: manual`, configure required reviewers on GitHub Environments and pass `environment` in each deploy call.
+
+Customer pipeline example is available at:
+
+`examples/github-actions/pricefx-cicd.yml`
+
 ## Configurable Variables
 
 The template supports these configuration variables:
@@ -106,3 +124,4 @@ deploy-prod:
 - Runs on merge requests, protected branches, or branches matching `dev|develop|qa|master`
 - Deploys project root contents plus all subdirectories in `COMPONENT_FOLDER`
 - Quality gate failures block pipeline when threshold is exceeded
+- Uploads the full `.pfxprobe/` artifact directory (`codeclimate.json`, SARIF, quality markdown)
