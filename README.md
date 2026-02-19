@@ -9,43 +9,37 @@ This will generate a file that refers to the common template from this repo whic
 
 ```yaml
 include:
-  - project: 'public-tools/build-templates'
+  - project: "public-tools/build-templates"
     ref: master
-    file: '/test+analyze+deploy/.gitlab-ci.yml'
+    file: "/test+analyze+deploy/.gitlab-ci.yml"
 ```
 
 This template 'test+analyze+deploy' provides:
 
- - **unit-tests** = Maven-based unit testing with JUnit reports
- - **pfxprobe** = Code quality analysis with configurable quality gate
- - **deploy** = Automatic deployment using pfxpackage tool
+- **unit-tests** = Maven-based unit testing with JUnit reports
+- **pfxprobe** = Code quality analysis with configurable quality gate
+- **deploy** = Automatic deployment using pfxpackage tool
 
-## GitHub Actions (via mirror)
+## GitHub Actions
 
-GitHub Actions reusable workflows must be referenced from GitHub.
+Github actions configuration is quite different from gitlab.
 
-Mirror this repository to GitHub, then consume the reusable workflow from:
+Available within this repo at [./.github/workflows/] you will find:
 
-`/.github/workflows/template.yml`
+- **ci.yaml** - This file is the primary place for you to manage your CI config
+- **template.yaml** - This contains the complex workflow setup which the main CI file references
+  - You do not need to modify this file, but you must copy it.
 
-For deploy calls, pass environment-specific `url` and `partition` inputs.
-
-Set workflow permissions to include `checks: write` and `security-events: write` for test results and SARIF upload.
-
-For manual deploy parity with GitLab `when: manual`, configure required reviewers on GitHub Environments and pass `environment` in each deploy call.
-
-Customer pipeline example is available at:
-
-`examples/github-actions/pricefx-cicd.yml`
+To use this sample, copy both files into your project, into the same filepath `.github/workflows`
 
 ## Configurable Variables
 
 The template supports these configuration variables:
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `QUALITY_GATE` | `"critical"` | Severity threshold for code quality failures. Options: `info`, `minor`, `major`, `critical` |
-| `COMPONENT_FOLDER` | `".PfxComponents"` | Folder containing reusable Pricefx packages |
+| Variable           | Default            | Description                                                                                 |
+| ------------------ | ------------------ | ------------------------------------------------------------------------------------------- |
+| `QUALITY_GATE`     | `"critical"`       | Severity threshold for code quality failures. Options: `info`, `minor`, `major`, `critical` |
+| `COMPONENT_FOLDER` | `".PfxComponents"` | Folder containing reusable Pricefx packages                                                 |
 
 ## Deployment Jobs
 
@@ -68,10 +62,10 @@ deploy-dev:
 1. Set `PARTITION` and `URL` variables for your target environment
 1. Configure branch triggers using `only` section
 1. Set **PFX_USER** and **PFX_PASS** as masked CI variables in GitLab project settings:
-    - Navigate to Settings → CI/CD → Variables
-    - Set `PFX_USER` to 'pfx.deploy'
-    - Set `PFX_PASS` to a strong password (16+ chars, 1 digit, 1 capital)
-    - Create 'pfx.deploy' user with admin privileges in target partitions
+   - Navigate to Settings → CI/CD → Variables
+   - Set `PFX_USER` to 'pfx.deploy'
+   - Set `PFX_PASS` to a strong password (16+ chars, 1 digit, 1 capital)
+   - Create 'pfx.deploy' user with admin privileges in target partitions
 
 **Deployment Triggers:**
 
@@ -84,12 +78,12 @@ Complete CI configuration with unit tests, quality gate, and three-tier deployme
 
 ```yaml
 include:
-  - project: 'public-tools/build-templates'
+  - project: "public-tools/build-templates"
     ref: master
-    file: '/test+analyze+deploy/.gitlab-ci.yml'
+    file: "/test+analyze+deploy/.gitlab-ci.yml"
 
 variables:
-  QUALITY_GATE: "major"  # Fail pipeline on major+ issues
+  QUALITY_GATE: "major" # Fail pipeline on major+ issues
   COMPONENT_FOLDER: ".PfxComponents"
 
 deploy-dev:
@@ -121,6 +115,7 @@ deploy-prod:
 ```
 
 **Pipeline Behavior:**
+
 - Runs on merge requests, protected branches, or branches matching `dev|develop|qa|master`
 - Deploys project root contents plus all subdirectories in `COMPONENT_FOLDER`
 - Quality gate failures block pipeline when threshold is exceeded
