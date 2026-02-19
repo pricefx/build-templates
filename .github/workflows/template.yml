@@ -67,7 +67,7 @@ jobs:
   test-quality:
     if: inputs.job_type == 'test'
     runs-on: ubuntu-latest
-    container: pricefx/pfxprobe:develop
+    container: pricefx/pfxprobe:latest
     permissions:
       contents: read
       actions: read
